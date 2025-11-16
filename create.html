@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #fff;
+      }
+      /* Optional: Add custom styling for consistency */
+      .card-header .nav-link {
+        border-radius: 0.25rem 0.25rem 0 0;
+      }
+      /* Select2 styling adjustments */
+      .select2-container .select2-selection--single {
+        height: 38px !important;
+        border: 1px solid #ced4da;
+        padding-top: 5px;
+      }
+      .select2-container--default
+        .select2-selection--single
+        .select2-selection__arrow {
+        height: 36px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid my-5">
+      <div class="card shadow-lg">
+        <div class="card-header bg-white p-0 border-bottom">
+          <div class="d-flex align-items-center justify-content-between p-3">
+            <h5 class="mb-0">Booking Details</h5>
+            <!--Tab-->
+            <ul class="nav nav-pills" id="bookingFormTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="btn btn-primary btn-sm rounded-0 rounded-start active"
+                  id="normal-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#normal-form-content"
+                  type="button"
+                  role="tab"
+                  aria-controls="normal-form-content"
+                  aria-selected="true"
+                >
+                  Normal Form
+                </button>
+              </li>
+
+              <li class="nav-item" role="presentation">
+                <button
+                  class="btn btn-outline-primary btn-sm rounded-0 rounded-end"
+                  id="post-sale-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#post-sale-form-content"
+                  type="button"
+                  role="tab"
+                  aria-controls="post-sale-form-content"
+                  aria-selected="false"
+                >
+                  Post Sale Form
+                </button>
+              </li>
+            </ul>
+          </div>
+          <hr class="m-0" />
+        </div>
+
+        <div class="card-body">
+          <div class="tab-content" id="bookingformTabContent">
+            <!--Normal Tb-->
+            <div
+              class="tab-pane fade show active"
+              id="normal-form-content"
+              role="tabpannel"
+            >
+              <form>
+                <!--Row 1-->
+                <div class="row mb-3">
+                  <!--Mode-->
+                  <div class="col-md-3">
+                    <label for="modalSelect" class="form-label">Mode</label>
+                    <select class="form-select" id="modeSelect">
+                      <option value="1">Project</option>
+                      <option value="2">Inventory</option>
+                    </select>
+                  </div>
+                  <!--Project-->
+                  <div class="col-md-3">
+                    <label for="projectSelect" class="form-label"
+                      >Project <span class="text-danger">*required</span></label
+                    >
+                    <select
+                      class="form-select select2-enable"
+                      id="projectSelect"
+                      required
+                      data-placeholder="Search & Select Project"
+                    >
+                      <option></option>
+                      <option value="1">27 Oct</option>
+                      <option value="2">5 Nov Devansh Builders</option>
+                      <option value="3">9homes</option>
+                      <option value="4">A19</option>
+                      <option value="5">Aa Test Dd</option>
+                      <option value="6">Aa Test3</option>
+                      <option value="7">Akshar Project</option>
+                      <option value="8">Akshay Chavan Test 1</option>
+                      <option value="9">Bandra Heights</option>
+                      <option value="10">Baya Marol</option>
+                    </select>
+                  </div>
+                  <!--Booked Lead-->
+                  <div class="col-md-3">
+                    <label for="leadSelect" class="form-label"
+                      >Booked Lead
+                      <span class="text-danger">*required</span></label
+                    >
+                    <select
+                      class="form-select select2-enable"
+                      id="leadSelect"
+                      required
+                      data-placeholder="Select Booked Lead"
+                    >
+                      <option></option>
+                      <option value="1">Demo 1 Nov - 5674563456</option>
+                      <option value="2">Sameer Test - 9867234567</option>
+                      <option value="3">Sunil Agrawal - 8975760236</option>
+                      <option value="4">Jalal Uddin - 9711080867</option>
+                      <option value="5">Null - 8765678756</option>
+                      <option value="6">Amar - 8765434567</option>
+                      <option value="7">Vinod Gupta - 9372475977</option>
+                      <option value="8">Protosh Dhasal - 9746338837</option>
+                    </select>
+                  </div>
+                  <!--Type-->
+                  <div class="col-md-3">
+                    <label for="typeSelect" class="form-label">Type</label>
+                    <select class="form-select" id="typeSelect">
+                      <option value="1">Sale</option>
+                      <option value="2">Rent</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!--Row 2-->
+                <div class="row mb-3">
+                  <!--Booking Date-->
+                  <div class="col-md-3">
+                    <label for="bookingDateInput" class="form-label"
+                      >Booking Date</label
+                    >
+                    <div class="input-group" id="bookingDateGroup">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="bookingDateInput"
+                        placeholder="Select Date (DD-MM-YYYY)"
+                        data-input
+                      />
+                      <button
+                        class="btn btn-outline-secondary"
+                        type="button"
+                        data-toggle
+                      >
+                        📅
+                      </button>
+                    </div>
+                  </div>
+                  <!--Form Applicant-->
+                  <div class="col-md-3">
+                    <label for="applicationNo" class="form-label"
+                      >Form / Application No.</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="applicationNo"
+                      placeholder="Enter Form Number"
+                    />
+                  </div>
+                  <!--Sales Agent-->
+                  <div class="col-md-3">
+                    <label for="salesAgentSelect" class="form-label"
+                      >Sales Agent</label
+                    >
+                    <select
+                      class="form-select select2-enable"
+                      id="salesAgentSelect"
+                      data-placeholder="Select Sales Agent"
+                    >
+                      <option></option>
+                      <option value="1">11 Sep Testing</option>
+                      <option value="2">Abdul</option>
+                      <option value="3">Abhishek Singh</option>
+                      <option value="4">Abhishek Tiwari</option>
+                      <option value="5">Admin</option>
+                      <option value="6">Ajay Chavan</option>
+                      <option value="7">Arungent1</option>
+                      <option value="8">Kiran</option>
+                    </select>
+                  </div>
+                  <!--Agreement Amount-->
+                  <div class="col-md-3">
+                    <label for="agreementAmount" class="form-label"
+                      >Agreement Amount
+                      <span class="text-danger">*required</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="agreementAmount"
+                      placeholder="Enter Agreement Amount"
+                    />
+                  </div>
+                </div>
+
+                <!--Row 3-->
+                <div class="row mb-3">
+                  <!--Brokerage (%)-->
+                  <div class="col-md-3">
+                    <label for="brokeragePercent" class="form-label"
+                      >Brokerage (%)</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="brokeragePercent"
+                      placeholder="Enter Brokerage %"
+                    />
+                  </div>
+                  <!--Brokerage-->
+                  <div class="col-md-3">
+                    <label for="brokerageAmount" class="form-label"
+                      >Brokerage</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="brokerageAmount"
+                      placeholder="Enter Brokerage Amount"
+                    />
+                  </div>
+                  <!--Saleable Area-->
+                  <div class="col-md-3">
+                    <label for="saleableArea" class="form-label"
+                      >Saleable Area</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="saleableArea"
+                      placeholder="Saleable Area (Sq.ft)"
+                    />
+                  </div>
+                </div>
+
+                <!--Row 4-->
+                <div class="row mb-4">
+                  <!--Remark-->
+                  <div class="col-12">
+                    <label for="remark" class="form-label">Remark</label>
+                    <textarea
+                      class="form-control"
+                      id="remark"
+                      rows="3"
+                      placeholder="Enter Remark"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!--Add Sub Agent-->
+                <div class="mb-3">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    id="subAgentBtn"
+                  >
+                    + Add Sub Agent
+                  </button>
+                </div>
+
+                <!--Sub Agent Container-->
+                <div id="subAgentContainer" style="display: none">
+                  <div
+                    class="sub-agent-row row mb-4 align-items-center border py-3 mx-1"
+                  >
+                    <div class="col-md-3">
+                      <label for="subAgentSelect" class="form-label"
+                        >Sub Sales Agent</label
+                      >
+                      <select
+                        class="form-select select2-enable"
+                        id="subAgentSelect"
+                        data-placeholder="Select Executive"
+                      >
+                        <option></option>
+                        <option value="1">11 Sep Testing</option>
+                        <option value="2">Abdul</option>
+                        <option value="3">Admin</option>
+                        <option value="4">Dhruvil T</option>
+                        <option value="5">Hitesh Shetty</option>
+                        <option value="6">Ashwini Chavan</option>
+                        <option value="7">Mohit Singh</option>
+                        <option value="8">Nishant Jadhav</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="subIncentivePercent" class="form-label"
+                        >Incentive (%)</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="subIncentivePercent"
+                        placeholder="Incentive in percentage"
+                      />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="subIncentiveAmount" class="form-label"
+                        >Incentive</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="subIncentiveAmount"
+                        placeholder="Executive Incentive Amount"
+                      />
+                    </div>
+                    <div class="col-md-2 d-flex justify-content-end">
+                      <button
+                        class="btn btn-primary me-2 add-row-btn"
+                        type="button"
+                      >
+                        +
+                      </button>
+                      <button
+                        class="btn btn-danger remove-row-btn"
+                        type="button"
+                      >
+                        -
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!--Button-->
+                <div class="d-flex justify-content-end pt-3 border-top">
+                  <button type="submit" class="btn btn-primary me-2">
+                    Submit
+                  </button>
+                  <button type="button" class="btn btn-secondary">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!--Post sale Form Tab-->
+            <div
+              class="tab-pane fade"
+              id="post-sale-form-content"
+              role="tabpanel"
+            >
+              <form>
+                <!--Personal Detail-->
+                <h5 class="mb-0 fw-semibold">Personal Details</h5>
+                <hr class="mb-0" />
+                <div class="row mb-3 mt-2">
+                  <div class="col-md-4">
+                    <label for="firstApplicant" class="form-label"
+                      >1<sup>st</sup> Applicant</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="firstApplicant"
+                      placeholder="Enter Applicant Name"
+                    />
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="secondApplicant" class="form-label"
+                      >2<sup>nd</sup> Applicant</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="secondApplicant"
+                      placeholder="Enter Applicant Name"
+                    />
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="thirdApplicant" class="form-label"
+                      >3<sup>rd</sup> Applicant</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="thirdApplicant"
+                      placeholder="Enter Applicant Name"
+                    />
+                  </div>
+                </div>
+                <!--Address-->
+                <div class="row mb-4">
+                  <div class="col-12">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea
+                      class="form-control"
+                      id="address"
+                      rows="3"
+                      placeholder="Enter Address"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-3">
+                    <label for="panNumber" class="form-label">PAN No</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="panNumber"
+                      placeholder="Enter PAN No"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="mobileNumber" class="form-label"
+                      >Mobile No</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="moboleNumber"
+                      placeholder="Enter Mobile No"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="alternateNumber" class="form-label"
+                      >Alternate No</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="alternateNumber"
+                      placeholder="Enter Alternate No"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="emailId" class="form-label">Email Id</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="emailId"
+                      placeholder="Enter Email Id"
+                    />
+                  </div>
+                </div>
+
+                <!--Project Detail-->
+                <h5 class="mb-0 fw-semibold">Project Details</h5>
+                <hr class="mb-0" />
+                <div class="row mb-3 mt-2">
+                  <div class="col-md-3">
+                    <label for="postprojectSelect" class="form-label"
+                      >Project
+                    </label>
+                    <select
+                      class="form-select select2-enable"
+                      id="postprojectSelect"
+                      data-placeholder="Select Project"
+                    >
+                      <option></option>
+                      <option value="1">Maha Fibre</option>
+                      <option value="2">Eureka Tower</option>
+                      <option value="3">Ocean Heights</option>
+                      <option value="4">S N Park</option>
+                      <option value="5">Poem</option>
+                      <option value="6">Maa City Colony</option>
+                      <option value="7">Maa City Phase li</option>
+                      <option value="8">Golden Heights</option>
+                      <option value="9">TreeHouse1</option>
+                      <option value="10">Anandam Block B</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="flatNumber" class="form-label">Unit </label>
+                    <select
+                      class="form-select select2-enable"
+                      id="flatNumber"
+                      required
+                      data-placeholder="Select Unit"
+                    >
+                      <option></option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="parking" class="form-label">Parking </label>
+                    <select
+                      class="form-select select2-enable"
+                      id="parking"
+                      required
+                      data-placeholder="Select Parking"
+                    >
+                      <option></option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="carpetArea" class="form-label"
+                      >Carpet Area</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="carpetArea"
+                      placeholder="Enter Carpet Area"
+                    />
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-3">
+                    <label for="projectTotalAmount" class="form-label"
+                      >Total Amount</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="projectTotalAmount"
+                      placeholder="Enter Total"
+                    />
+                  </div>
+                </div>
+
+                <!--Payment Details-->
+                <h5 class="mb-0 fw-semibold">Payment Details</h5>
+                <hr class="mb-0" />
+                <div class="row mb-3 mt-2">
+                  <div class="col-md-3">
+                    <label for="paidBy" class="form-label">Paid By </label>
+                    <select
+                      class="form-select select2-enable"
+                      id="paidBy"
+                      data-placeholder="Select Option"
+                    >
+                      <option></option>
+                      <option value="1">Cheque</option>
+                      <option value="2">Neft/ Rtgsx/ Imps</option>
+                      <option value="3">Upi</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="amount" class="form-label">Amount</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="amount"
+                      placeholder="Enter Amount"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="tranctionNo" class="form-label"
+                      >Tranction No</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="tranctionNo"
+                      placeholder="Enter Tranction No"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="paymentDate" class="form-label"
+                      >Payment Date</label
+                    >
+                    <div class="input-group" id="paymentDateGroup">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="paymentDate"
+                        placeholder="Select Date (DD-MM-YYYY)"
+                        data-input
+                      />
+                      <button
+                        class="btn btn-outline-secondary"
+                        type="button"
+                        data-toggle
+                      >
+                        📅
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-3">
+                    <label for="bank" class="form-label">Bank</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="bank"
+                      placeholder="Enter Bank"
+                    />
+                  </div>
+                </div>
+
+                <!--Channel Partner details-->
+                <h5 class="mb-0 fw-semibold">Channel Partner Details</h5>
+                <hr class="mb-0" />
+                <div class="row mb-3 mt-2">
+                  <div class="col-md-3">
+                    <label for="channelPartner" class="form-label"
+                      >Channel Partner</label
+                    >
+                    <select
+                      class="form-select select2-enable"
+                      id="channelPartner"
+                      data-placeholder="Search & select Channel Partner"
+                    >
+                      <option></option>
+                      <option value="1">
+                        📞7766554433[desai Realtor (Saiji Desai) (2484)]
+                      </option>
+                      <option value="2">📞736656212[exploid (2499)]</option>
+                      <option value="3">📞8320080571</option>
+                      <option value="3">📞9725007373</option>
+                      <option value="3">& 📞9898082018</option>
+                      <option value="3">
+                        ~ Mr. Maulik Shah ~ 📞9898082018
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="companyName" class="form-label"
+                      >Company Name</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="companyName"
+                      placeholder="Enter Company Name"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="cpAddress" class="form-label">CP Address</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="cpAddress"
+                      placeholder="Enter CP Address"
+                    />
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="cpMobileNumber" class="form-label"
+                      >CP Mobile No.</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="cpMobileNumber"
+                      placeholder="Enter Mobile"
+                    />
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-3">
+                    <label for="cpEmail" class="form-label">CP Email</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="cpEmail"
+                      placeholder="Enter CP Email"
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <label for="cpPanNo" class="form-label">CP PAN No.</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="cpPanNo"
+                      placeholder="Enter CP PAN No."
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <label for="cpAdharNo" class="form-label"
+                      >CP Adhar No.</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="cpAdharNo."
+                      placeholder="Enter CP Adhar No."
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <label for="reraRegNo" class="form-label"
+                      >RERA Reg. No.</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="reraRegNo"
+                      placeholder="Enter RERA Reg No."
+                    />
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-3">
+                    <label for="brokeragePercentage" class="form-label"
+                      >Brokerage %</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="brokeragePercentage"
+                      placeholder="Enter Brokerage In Percentage"
+                    />
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-12">
+                    <label for="paymentTerm" class="form-label"
+                      >Payment Term & Conditions</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="paymentTerm"
+                      rows="3"
+                      placeholder="Enter Payment Terms"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end pt-3 border-top">
+                  <button type="submit" class="btn btn-primary me-2">
+                    Submit
+                  </button>
+                  <button type="button" class="btn btn-secondary">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Select2 Initialization Function
+        function initializeSelect2(selector) {
+          $(selector).select2({
+            allowClear: true,
+            placeholder: function () {
+              return $(this).data("placeholder");
+            },
+            dropdownParent: $("body"),
+          });
+        }
+
+        // All .select2-enable Initialization
+        initializeSelect2(".select2-enable");
+
+        // FLATPCIKR INITIALIZATION
+        const bookingDateGroup = document.getElementById("bookingDateGroup");
+        if (bookingDateGroup) {
+          flatpickr(bookingDateGroup, {
+            wrap: true,
+            dateFormat: "d-m-Y",
+          });
+        }
+
+        const paymentDateGroup = document.getElementById("paymentDateGroup");
+        if (paymentDateGroup) {
+          flatpickr(paymentDateGroup, {
+            wrap: true,
+            dateFormat: "d-m-Y",
+          });
+        }
+
+        // =========================================================
+        // TAB COLOR SWAP & SELECT2 ALIGNMENT FIX
+        // =========================================================
+        $('button[data-bs-toggle="tab"]').on("shown.bs.tab", function (e) {
+          // 1. Tab colors fix
+          $(e.target)
+            .removeClass("btn-outline-primary")
+            .addClass("btn-primary");
+          $(e.relatedTarget)
+            .removeClass("btn-primary")
+            .addClass("btn-outline-primary");
+
+          // 2. SELECT2 ALIGNMENT FIX (Re-initialize Select2 elements in the new tab)
+          // `post-sale-tab`
+          $(".select2-enable").each(function () {
+            // Destroy Select2 on the element first
+            if ($(this).data("select2")) {
+              $(this).select2("destroy");
+            }
+            // Re-initialize it
+            initializeSelect2(this);
+          });
+        });
+
+        // =========================================================
+        // Sub Agent Toggle Logic
+        // =========================================================
+        $("#subAgentBtn").on("click", function () {
+          $("#subAgentContainer").slideToggle(400, function () {
+            if ($(this).is(":visible")) {
+              $("#subAgentBtn")
+                .html("- Hide Sub Agent")
+                .removeClass("btn-primary")
+                .addClass("btn-danger"); // Hide
+              // Select2 Re-initialization (Ensure Select2 works after container is shown)
+              initializeSelect2($("#subAgentContainer .select2-enable"));
+            } else {
+              $("#subAgentBtn")
+                .html("+ Add Sub Agent")
+                .removeClass("btn-danger")
+                .addClass("btn-primary");
+            }
+          });
+        });
+
+        // ADD/REMOVE ROW FUNCTIONALITY (UPDATED LOGIC)
+
+        // 1. Add new row button
+        $("#subAgentContainer").on("click", ".add-row-btn", function () {
+          var originalRow = $("#subAgentContainer .sub-agent-row").first();
+          var newRow = originalRow.clone(true, true);
+
+          newRow.find("input").val("");
+
+          newRow.find(".select2-enable").each(function () {
+            if ($(this).data("select2")) {
+              $(this).select2("destroy");
+            }
+            $(this).val("").trigger("change");
+          });
+
+          $("#subAgentContainer").append(newRow);
+
+          // New Row Select2  initialize
+          initializeSelect2(newRow.find(".select2-enable"));
+        });
+
+        // 2.row Remove
+        $("#subAgentContainer").on("click", ".remove-row-btn", function () {
+          if ($("#subAgentContainer .sub-agent-row").length > 1) {
+            $(this).closest(".sub-agent-row").remove();
+          } else {
+            alert(
+              "This is the last Sub Agent row. To hide it, use the 'Hide Sub Agent' button."
+            );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
